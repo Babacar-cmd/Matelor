@@ -1,0 +1,126 @@
+import type { OlfactoryFamily, Product } from "@/types/product";
+
+export const olfactoryFamilies: OlfactoryFamily[] = [
+  "Tous",
+  "Ambré",
+  "Floral",
+  "Boisé",
+  "Frais",
+];
+
+export const products: Product[] = [
+  {
+    id: "ambre-solaire",
+    name: "Ambre Solaire",
+    category: "Ambré Boisé",
+    family: "Ambré",
+    families: ["Ambré", "Boisé"],
+    concentration: "Eau de Parfum",
+    volume: "100 ml",
+    notes: "Benjoin, vanille fumée, bois de cèdre",
+    topNotes: "Mandarine amère, safran léger",
+    heartNotes: "Benjoin de Siam, ciste labdanum",
+    baseNotes: "Vanille fumée, bois de cèdre, ambre sec",
+    story:
+      "Un éclat doré posé sur la peau. La chaleur résineuse du benjoin s’équilibre avec la sécheresse élégante du cèdre pour un sillage solaire, enveloppant et lumineux.",
+    price: "120 000 FCFA",
+    priceValue: 120000,
+    image: "/images/ambre-solaire.jpg",
+  },
+  {
+    id: "neroli-blanc",
+    name: "Néroli Blanc",
+    category: "Hespéridé Floral",
+    family: "Floral",
+    families: ["Floral", "Frais"],
+    concentration: "Eau de Parfum",
+    volume: "50 ml",
+    notes: "Fleur d'oranger, bergamote, musc blanc",
+    topNotes: "Bergamote de Calabre, petit-grain",
+    heartNotes: "Néroli lumineux, fleur d'oranger",
+    baseNotes: "Musc blanc, bois blond, ambrette",
+    story:
+      "L’allure pure du lin fraîchement repassé au matin. Des pétales blancs éclaboussés d’agrumes qui signent une présence délicate, cristalline et intemporelle.",
+    price: "108 000 FCFA",
+    priceValue: 108000,
+    image: "/images/neroli-blanc.jpg",
+  },
+  {
+    id: "bois-ecorce",
+    name: "Bois d'Écorce",
+    category: "Boisé Épicé",
+    family: "Boisé",
+    families: ["Boisé"],
+    concentration: "Extrait de Parfum",
+    volume: "50 ml",
+    notes: "Santal crémeux, cardamome, vétiver",
+    topNotes: "Cardamome verte, baie de genièvre",
+    heartNotes: "Santal crémeux, iris poudré",
+    baseNotes: "Vétiver d'Haïti, écorce de gaïac",
+    story:
+      "Un extrait taillé dans la matière brute. La cardamome ouvre la voie à un santal velouté d’une tenue remarquable, apaisant et profondément architectural.",
+    price: "145 000 FCFA",
+    priceValue: 145000,
+    image: "/images/bois-ecorce.jpg",
+  },
+  {
+    id: "rose-fumee",
+    name: "Rose Fumée",
+    category: "Floral Boisé",
+    family: "Floral",
+    families: ["Floral", "Boisé"],
+    concentration: "Eau de Parfum",
+    volume: "100 ml",
+    notes: "Rose de Damas, encens, poivre rose",
+    topNotes: "Poivre rose, bourgeon de cassis",
+    heartNotes: "Rose de Damas, géranium",
+    baseNotes: "Encens oliban, patchouli épuré, cèdre",
+    story:
+      "Une rose de caractère, loin de toute sucrerie. Effleurée par un voile d’encens minéral et de baies roses, elle révèle une élégance sombre et captivante.",
+    price: "128 000 FCFA",
+    priceValue: 128000,
+    image: "/images/rose-fumee.jpg",
+  },
+  {
+    id: "cedre-marin",
+    name: "Cèdre Marin",
+    category: "Frais Aromatique",
+    family: "Frais",
+    families: ["Frais"],
+    concentration: "Eau de Parfum",
+    volume: "100 ml",
+    notes: "Embruns salés, cyprès, cèdre blanc",
+    topNotes: "Embruns salés, citron vert",
+    heartNotes: "Cyprès aromatique, sauge sclarée",
+    baseNotes: "Cèdre blanc, bois flotté, musc sec",
+    story:
+      "La brise claire du littoral sur la pierre chaude. Un souffle minéral et salin soutenu par un fond de bois clair d’une fraîcheur raffinée toute la journée.",
+    price: "102 000 FCFA",
+    priceValue: 102000,
+    image: "/images/cedre-marin.jpg",
+  },
+  {
+    id: "oud-velours",
+    name: "Oud Velours",
+    category: "Oriental Boisé",
+    family: "Boisé",
+    families: ["Boisé", "Ambré"],
+    concentration: "Extrait de Parfum",
+    volume: "50 ml",
+    notes: "Safran, bois d'oud, cuir doux",
+    topNotes: "Safran rouge, élémi épicé",
+    heartNotes: "Bois d'oud précieux, daim souple",
+    baseNotes: "Ambre gris, fève tonka, labdanum",
+    story:
+      "Notre composition la plus intense. Le bois d’oud est adouci par un cuir velouté et quelques filaments de safran, créant un sillage nocturne d’une grande noblesse.",
+    price: "170 000 FCFA",
+    priceValue: 170000,
+    image: "/images/oud-velours.jpg",
+  },
+];
+
+export function formatPrice(amount: number): string {
+  return `${new Intl.NumberFormat("fr-FR", {
+    maximumFractionDigits: 0,
+  }).format(amount)} FCFA`;
+}

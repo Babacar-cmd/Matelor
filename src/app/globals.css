@@ -1,14 +1,26 @@
 :root {
-  --font-geist-sans: "Helvetica Neue", Arial, sans-serif;
-  --color-surface: #f3f0e9;
-  --color-paper: #fffdf8;
-  --color-ink: #171714;
-  --color-muted: #77776f;
-  --color-line: #dcd8cf;
-  --color-accent: #c85f36;
-  --color-button: #1f1f1b;
-  --color-button-text: #ffffff;
+  /* Fonts injected by next/font/google in layout.tsx */
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-jakarta), "Helvetica Neue", Arial, sans-serif;
 
+  /* Haute Parfumerie alabaster, obsidian & antique brass palette */
+  --color-surface: #faf9f7;
+  --color-surface-alt: #f2f0ec;
+  --color-paper: #ffffff;
+  --color-frame: #ece8e0;
+  --color-ink: #141413;
+  --color-muted: #63615c;
+  --color-line: #e3dfd7;
+  --color-line-strong: #c9c3b8;
+  --color-accent: #8c6a3d;
+  --color-accent-soft: #f3ece1;
+  --color-success: #234e3c;
+  --color-overlay: rgba(20, 20, 19, 0.48);
+  --color-button: #141413;
+  --color-button-hover: #8c6a3d;
+  --color-button-text: #faf9f7;
+
+  /* Spacing scale */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -16,24 +28,36 @@
   --space-5: 1.25rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
+  --space-10: 2.5rem;
   --space-12: 3rem;
   --space-16: 4rem;
   --space-20: 5rem;
+  --space-24: 6rem;
 
-  --text-xs: 0.6875rem;
+  /* Typography scale */
+  --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-4xl: 2.5rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.25rem;
+  --text-display: clamp(2.75rem, 5.2vw, 4.5rem);
 
-  --radius-sm: 0.5rem;
-  --radius-md: 1rem;
+  /* Geometry & elevation */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
   --radius-pill: 999px;
-  --container-wide: 1180px;
-  --shadow-card: 0 18px 50px rgba(38, 34, 25, 0.08);
+  --container-wide: 1240px;
+  --shadow-card: 0 18px 42px rgba(20, 20, 19, 0.06);
+  --shadow-drawer: -20px 0 60px rgba(20, 20, 19, 0.16);
+  --shadow-modal: 0 28px 80px rgba(20, 20, 19, 0.22);
 
-  --transition-fast: 180ms ease;
-  --transition-image: 650ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 180ms var(--ease-out);
+  --transition-drawer: 280ms var(--ease-out);
+  --transition-image: 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
 * {
@@ -42,21 +66,23 @@
   margin: 0;
 }
 
-html,
-body {
-  max-width: 100%;
-}
-
 html {
   background: var(--color-surface);
+  scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   color: var(--color-ink);
   background: var(--color-surface);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 a {
@@ -69,4 +95,22 @@ input,
 textarea,
 select {
   font-family: inherit;
+}
+
+img {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
